@@ -146,7 +146,13 @@ nav a:hover {
 }
 
 .hero {
-  padding-block: clamp(5.75rem, 13vw, 10.75rem) clamp(4.75rem, 10vw, 8rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100svh - 58px);
+  padding-block: clamp(2.25rem, 5vw, 4rem);
+  text-align: center;
 }
 
 .eyebrow,
@@ -167,24 +173,24 @@ nav a:hover {
 }
 
 h1 {
-  max-width: 10ch;
-  margin-bottom: 1.35rem;
-  font-size: clamp(3.5rem, 9vw, 7.65rem);
+  max-width: none;
+  margin-bottom: 0.9rem;
+  font-size: clamp(3rem, 6vw, 4.75rem);
 }
 
 .hero-role {
-  margin-bottom: 1rem;
+  margin-bottom: 0.75rem;
   color: var(--accent-dark);
-  font-size: clamp(1rem, 1.6vw, 1.24rem);
+  font-size: clamp(0.96rem, 1.35vw, 1.12rem);
   font-weight: 750;
   letter-spacing: -0.018em;
 }
 
 .hero-copy {
-  max-width: 65ch;
-  margin-bottom: 2rem;
+  max-width: 58ch;
+  margin: 0 auto 1.5rem;
   color: var(--muted);
-  font-size: clamp(1.04rem, 1.5vw, 1.19rem);
+  font-size: clamp(0.96rem, 1.2vw, 1.08rem);
 }
 
 .hero-actions,
@@ -194,6 +200,10 @@ h1 {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.7rem;
+}
+
+.hero-actions {
+  justify-content: center;
 }
 
 .button {
@@ -251,6 +261,10 @@ h1 {
 
 .section {
   padding-block: clamp(3.75rem, 9vw, 7.25rem);
+}
+
+#projects {
+  padding-top: clamp(1.5rem, 3vw, 2.5rem);
 }
 
 .section h2 {
@@ -558,7 +572,8 @@ footer span {
   }
 
   .hero {
-    padding-top: clamp(4.75rem, 18vw, 6.5rem);
+    min-height: calc(100svh - 92px);
+    padding-block: clamp(2.25rem, 8vw, 3.5rem);
   }
 
   .section {
@@ -600,7 +615,7 @@ footer span {
   }
 
   h1 {
-    font-size: clamp(3rem, 17vw, 4.5rem);
+    font-size: clamp(2.75rem, 14vw, 3.6rem);
   }
 
   .hero-actions,

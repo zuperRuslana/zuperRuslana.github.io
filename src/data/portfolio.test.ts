@@ -19,6 +19,13 @@ describe('portfolio data', () => {
     expect(privateProjects.every((project) => project.sourceUrl === undefined)).toBe(true)
   })
 
+  it('describes the Telegram agent LinkedIn marketing sub-agent', () => {
+    const telegramAgent = projects.find((project) => project.name === 'Telegram AI Agent')
+
+    expect(telegramAgent?.highlights).toContain('CrewAI LinkedIn marketing sub-agent')
+    expect(telegramAgent?.technologies).toContain('CrewAI')
+  })
+
   it('contains only verified education', () => {
     expect(education.map((item) => item.school)).toEqual([
       'Valencia College',

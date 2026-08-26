@@ -24,8 +24,8 @@ export const projects: Project[] = [
   {
     index: '02', name: 'Telegram AI Agent', type: 'AI automation', access: 'private',
     summary: 'An anonymized client assistant that answers routine questions, retrieves company knowledge, triages messages, and escalates important requests.',
-    highlights: ['n8n workflow orchestration', 'DeepSeek and local Ollama models', 'Automated triage with human escalation'],
-    technologies: ['n8n', 'Telegram', 'DeepSeek', 'Ollama', 'AI Agents'],
+    highlights: ['n8n workflow orchestration', 'CrewAI LinkedIn marketing sub-agent', 'DeepSeek and local Ollama models', 'Automated triage with human escalation'],
+    technologies: ['n8n', 'Telegram', 'CrewAI', 'DeepSeek', 'Ollama', 'AI Agents'],
   },
   {
     index: '03', name: 'Chat App', type: 'Frontend application', access: 'public',
