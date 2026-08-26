@@ -1,0 +1,26 @@
+import { render, screen } from '@testing-library/react'
+import { describe, expect, it } from 'vitest'
+import { App } from './App'
+
+describe('portfolio page', () => {
+  it('leads with software engineering positioning and project navigation', () => {
+    render(<App />)
+    expect(screen.getByRole('heading', { level: 1, name: /Ruslana Sigalova/i })).toBeInTheDocument()
+    expect(screen.getByText('Software Engineer | AI Automation & Full-Stack Development')).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: /View projects/i })).toHaveAttribute('href', '#projects')
+  })
+
+  it('renders all six featured projects', () => {
+    render(<App />)
+    for (const name of ['Agentique', 'Telegram AI Agent', 'Chat App', 'Automation Audit MCP', 'Content Interviewer MCP', 'RSS Aggregator']) {
+      expect(screen.getByRole('heading', { name })).toBeInTheDocument()
+    }
+  })
+
+  it('labels private case studies and omits source links for them', () => {
+    render(<App />)
+    expect(screen.getAllByText('Private case study')).toHaveLength(2)
+    expect(screen.queryByRole('link', { name: /Agentique source/i })).not.toBeInTheDocument()
+    expect(screen.queryByRole('link', { name: /Telegram AI Agent source/i })).not.toBeInTheDocument()
+  })
+})
