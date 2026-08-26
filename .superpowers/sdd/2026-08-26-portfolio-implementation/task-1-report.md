@@ -209,3 +209,47 @@ The host remains Node `v23.7.0` and was not changed. Node `22` is now the suppor
 ### Status
 
 Fix Round 1 complete and committed.
+
+## Fix Round 2
+
+### Files
+
+- `.nvmrc` — tightened the supported runtime from `22` to `22.13.0`.
+- `package.json` — tightened `engines.node` to `>=22.13.0 <23`.
+- `package-lock.json` — synchronized root package metadata.
+- `task-1-report.md` — this report section.
+
+### Verification
+
+Commands:
+
+```text
+npm install --package-lock-only
+npm test
+npm run build
+git diff --check
+git status --short
+```
+
+Exact verification output:
+
+```text
+> ruslana-sigalova-portfolio@1.0.0 test
+> vitest run
+
+Test Files  1 passed (1)
+Tests  3 passed (3)
+
+> ruslana-sigalova-portfolio@1.0.0 build
+> tsc --noEmit && vite build
+
+vite v8.2.2 building client environment for production...
+✓ 16 modules transformed.
+✓ built in 77ms
+```
+
+`git diff --check` completed with no output or errors. `git status --short` completed with no output; generated `node_modules/` and `dist/` remained ignored.
+
+### Status
+
+Fix Round 2 complete and committed.
