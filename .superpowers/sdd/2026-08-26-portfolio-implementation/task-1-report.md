@@ -130,3 +130,82 @@ The commit includes `src/App.tsx` and all Task 1 implementation files.
 
 - `npm install` emitted `EBADENGINE` warnings because the environment uses Node `v23.7.0`, while some latest dependencies declare Node 20/22/24 ranges. Tests and the production build still completed successfully.
 - The brief’s exact dependency manifest does not include `@types/node`; `skipLibCheck` and a local CSS module declaration were required for the current latest Vite/TypeScript declarations to compile without changing the requested dependency list.
+
+## Fix Round 1
+
+### Files
+
+- `.gitignore` — ignores `node_modules/`, `dist/`, `coverage/`, and common local/editor files.
+- `.nvmrc` — declares Node `22` as the supported runtime.
+- `package.json` — declares `engines.node` as `>=22 <23`.
+- `package-lock.json` — syncs the lockfile root metadata with `package.json`.
+- `task-1-report.md` — this report section.
+
+### Verification
+
+Commands:
+
+```text
+npm test
+npm run build
+git diff --check
+git status --short
+```
+
+Exact output from the verification run:
+
+```text
+> ruslana-sigalova-portfolio@1.0.0 test
+> vitest run
+
+ RUN  v4.1.11 /private/tmp/zuperRuslana-portfolio.vFmeyo/site
+
+ Test Files  1 passed (1)
+ Tests  3 passed (3)
+
+> ruslana-sigalova-portfolio@1.0.0 build
+> tsc --noEmit && vite build
+
+vite v8.2.2 building client environment for production...
+transforming...
+✓ 16 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   1.04 kB │ gzip:  0.45 kB
+dist/assets/index-x1XGuNl0.css    0.00 kB │ gzip:  0.02 kB
+dist/assets/index-BmyUqxqk.js   190.38 kB │ gzip: 59.93 kB
+
+✓ built in 83ms
+
+ M .superpowers/sdd/2026-08-26-portfolio-implementation/task-1-report.md
+ M package-lock.json
+ M package.json
+?? .gitignore
+?? .nvmrc
+```
+
+The exact `git diff --check` command completed with no output or errors. The exact `git status --short` output no longer listed `node_modules/` or `dist/`; only the intended Round 1 files were present before commit.
+
+The dependency-lock synchronization command was:
+
+```text
+npm install --package-lock-only
+```
+
+It completed with `up to date in 642ms` and emitted expected `EBADENGINE` warnings under the unchanged host Node `v23.7.0` because the project now declares Node `>=22 <23`.
+
+Previous summarized verification output:
+
+```text
+Test Files  1 passed (1)
+Tests  3 passed (3)
+vite v8.2.2 building client environment for production...
+✓ 16 modules transformed.
+✓ built in 90ms
+```
+
+The host remains Node `v23.7.0` and was not changed. Node `22` is now the supported project runtime, and the deployment plan should use Node 22 in CI during Task 5. npm may still emit engine warnings under the current Node 23 host.
+
+### Status
+
+Fix Round 1 complete and committed.
