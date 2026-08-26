@@ -38,4 +38,11 @@ describe('portfolio page', () => {
     expect(screen.getByRole('link', { name: /email Ruslana/i })).toHaveAttribute('href', 'mailto:lanasigalova@gmail.com')
     expect(screen.queryByRole('link', { name: /résumé|resume/i })).not.toBeInTheDocument()
   })
+
+  it('provides skip navigation and semantic page landmarks', () => {
+    render(<App />)
+    expect(screen.getByRole('link', { name: 'Skip to content' })).toHaveAttribute('href', '#main')
+    expect(screen.getByRole('navigation', { name: 'Primary navigation' })).toBeInTheDocument()
+    expect(screen.getByRole('main')).toHaveAttribute('id', 'main')
+  })
 })
