@@ -39,14 +39,14 @@ export const projects: Project[] = [
     index: '04', name: 'Automation Audit MCP', type: 'Python + MCP', access: 'public',
     summary: 'A tested MCP server that estimates labor cost, scores automation potential, captures discovery answers, and stores validated audits.',
     highlights: ['Structured automation scoring', 'SQLite persistence and validation', 'Automated regression tests'],
-    technologies: ['Python', 'MCP', 'SQLite', 'pytest'],
+    technologies: ['Python', 'MCP', 'SQLite'],
     sourceUrl: 'https://github.com/zuperRuslana/automation-audit-mcp',
   },
   {
     index: '05', name: 'Content Interviewer MCP', type: 'Python + search', access: 'public',
     summary: 'A local MCP server that researches topics, interviews users for original insights, and produces short-form content scripts.',
     highlights: ['Private local persistence', 'SQLite full-text search', 'Validated tool inputs'],
-    technologies: ['Python', 'MCP', 'Pydantic', 'SQLite FTS5', 'Ruff'],
+    technologies: ['Python', 'MCP', 'Pydantic', 'SQLite FTS5'],
     sourceUrl: 'https://github.com/zuperRuslana/content-interviewer-mcp',
   },
   {
@@ -64,12 +64,12 @@ export const skillGroups: SkillGroup[] = [
   { title: 'Frontend', skills: ['React', 'Redux Toolkit', 'RTK Query', 'React Router', 'Vite', 'Bootstrap'] },
   { title: 'Backend and data', skills: ['Node.js', 'PostgreSQL', 'SQLite', 'REST integrations', 'Socket.IO'] },
   { title: 'AI and automation', skills: ['MCP', 'n8n', 'LangGraph', 'LLM APIs', 'DeepSeek', 'Ollama', 'Prompt architecture', 'Knowledge retrieval'] },
-  { title: 'Engineering', skills: ['Git', 'GitHub Actions', 'pytest', 'Ruff', 'Validation', 'Localization', 'Error monitoring'] },
+  { title: 'Engineering', skills: ['Git', 'GitHub Actions', 'Validation', 'Localization', 'Error monitoring'] },
 ]
 
 export const experience: ExperienceItem[] = [
-  { role: 'Co-Founder', company: 'Create a Workflow', period: 'Jul 2026 — Present', summary: 'Build AI automation systems for businesses, including custom agents, document processing, lead response, and client communication workflows.' },
-  { role: 'Artificial Intelligence Engineer', company: 'Freelance', period: 'Jan 2024 — Present', summary: 'Build LLM-enabled products and full-stack AI experiences, including the Agentique white-label agent platform.' },
+  { role: 'Co-Founder', company: 'Create a Workflow', period: 'Jul 2026 — Present', summary: 'Built AI automation systems for businesses, including custom agents, document processing, lead response, and client communication workflows.' },
+  { role: 'Artificial Intelligence Engineer', company: 'Freelance', period: 'Jan 2024 — Present', summary: 'Built LLM-enabled products and full-stack AI experiences, including the Agentique white-label agent platform.' },
   { role: 'Additional Experience', company: 'TRI7 Solutions · YallaMarket · DocsInbox', period: '2021 — 2023', summary: 'Worked across customer service, data operations, and project management before moving into software engineering.' },
 ]
 

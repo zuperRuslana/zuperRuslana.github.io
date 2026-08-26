@@ -39,6 +39,16 @@ describe('portfolio page', () => {
     expect(screen.queryByRole('link', { name: /résumé|resume/i })).not.toBeInTheDocument()
   })
 
+  it('uses the streamlined section headings and Agentic systems positioning', () => {
+    render(<App />)
+
+    expect(screen.getByRole('heading', { name: 'TECHNICAL STACK' })).toBeInTheDocument()
+    expect(screen.getByText("I'm open to software-engineering opportunities where I can contribute across building intelligent workflows and Agentic systems.")).toBeInTheDocument()
+    expect(screen.queryByText('Selected engineering')).not.toBeInTheDocument()
+    expect(screen.queryByText('Technical toolkit')).not.toBeInTheDocument()
+    expect(screen.queryByText("Let's build something useful")).not.toBeInTheDocument()
+  })
+
   it('provides skip navigation and semantic page landmarks', () => {
     render(<App />)
     expect(screen.getByRole('link', { name: 'Skip to content' })).toHaveAttribute('href', '#main')

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { education, projects } from './portfolio'
+import { education, experience, projects, skillGroups } from './portfolio'
 
 describe('portfolio data', () => {
   it('features the six approved engineering projects in order', () => {
@@ -32,5 +32,16 @@ describe('portfolio data', () => {
       'Voronezh State University',
       'Hexlet',
     ])
+  })
+
+  it('omits pytest and Ruff and uses past tense for completed work', () => {
+    const listedTechnologies = [
+      ...projects.flatMap((project) => project.technologies),
+      ...skillGroups.flatMap((group) => group.skills),
+    ]
+
+    expect(listedTechnologies).not.toContain('pytest')
+    expect(listedTechnologies).not.toContain('Ruff')
+    expect(experience.find((item) => item.company === 'Create a Workflow')?.summary).toMatch(/^Built AI automation systems/)
   })
 })

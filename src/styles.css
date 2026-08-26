@@ -156,7 +156,6 @@ nav a:hover {
 }
 
 .eyebrow,
-.section-kicker,
 .project-meta,
 .timeline-period {
   color: var(--accent-dark);
@@ -167,8 +166,7 @@ nav a:hover {
   text-transform: uppercase;
 }
 
-.eyebrow,
-.section-kicker {
+.eyebrow {
   margin-bottom: 1rem;
 }
 
@@ -410,7 +408,7 @@ h1 {
 }
 
 .skill-grid li::before {
-  content: "— ";
+  content: "· ";
   color: var(--accent);
 }
 
@@ -507,7 +505,6 @@ h1 {
   color: white;
 }
 
-.contact .section-kicker,
 .contact h2,
 .contact p,
 .contact a {
@@ -519,7 +516,7 @@ h1 {
   margin-bottom: 1rem;
 }
 
-.contact > p:not(.section-kicker) {
+.contact > p {
   max-width: 62ch;
   margin-bottom: 1.7rem;
   color: rgb(255 255 255 / 82%);
