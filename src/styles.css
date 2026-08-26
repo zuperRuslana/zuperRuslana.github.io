@@ -526,6 +526,10 @@ h1 {
   padding: 0 0.15rem;
 }
 
+.contact-links > a:not(.button):focus-visible {
+  outline-color: var(--surface);
+}
+
 footer {
   display: flex;
   justify-content: space-between;
@@ -587,6 +591,12 @@ footer span {
   .section,
   footer {
     width: calc(100% - 36px);
+  }
+
+  nav {
+    flex-wrap: wrap;
+    column-gap: 0;
+    row-gap: 0;
   }
 
   h1 {

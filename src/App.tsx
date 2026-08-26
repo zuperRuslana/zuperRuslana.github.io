@@ -10,7 +10,7 @@ export function App() {
   return <>
     <a className="skip-link" href="#main">Skip to content</a>
     <Navigation />
-    <main id="main"><Hero /><Projects /><Skills /><Experience /><About /><Contact /></main>
+    <main id="main" tabIndex={-1}><Hero /><Projects /><Skills /><Experience /><About /><Contact /></main>
     <footer>© 2026 Ruslana Sigalova <span>Software Engineer</span></footer>
   </>
 }

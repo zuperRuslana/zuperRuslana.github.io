@@ -45,4 +45,14 @@ describe('portfolio page', () => {
     expect(screen.getByRole('navigation', { name: 'Primary navigation' })).toBeInTheDocument()
     expect(screen.getByRole('main')).toHaveAttribute('id', 'main')
   })
+
+  it('makes the skip-navigation target programmatically focusable without adding it to tab order', () => {
+    render(<App />)
+    const main = screen.getByRole('main')
+
+    main.focus()
+
+    expect(main).toHaveFocus()
+    expect(main).toHaveAttribute('tabindex', '-1')
+  })
 })
