@@ -23,4 +23,19 @@ describe('portfolio page', () => {
     expect(screen.queryByRole('link', { name: /Agentique source/i })).not.toBeInTheDocument()
     expect(screen.queryByRole('link', { name: /Telegram AI Agent source/i })).not.toBeInTheDocument()
   })
+
+  it('shows verified experience and education without the rejected degree', () => {
+    render(<App />)
+    expect(screen.getByText('Create a Workflow')).toBeInTheDocument()
+    expect(screen.getByText('Valencia College')).toBeInTheDocument()
+    expect(screen.getByText('Voronezh State University')).toBeInTheDocument()
+    expect(screen.getByText('Hexlet')).toBeInTheDocument()
+    expect(screen.queryByText(/University of Central Florida/i)).not.toBeInTheDocument()
+  })
+
+  it('offers direct employer contact without an unfinished resume link', () => {
+    render(<App />)
+    expect(screen.getByRole('link', { name: /email Ruslana/i })).toHaveAttribute('href', 'mailto:lanasigalova@gmail.com')
+    expect(screen.queryByRole('link', { name: /résumé|resume/i })).not.toBeInTheDocument()
+  })
 })
